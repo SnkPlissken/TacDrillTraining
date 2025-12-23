@@ -1,0 +1,334 @@
+:root {
+    /* Color Palette - Tactical Dark */
+    --bg-dark: #0f1115;
+    --bg-panel: #1a1d24;
+    --bg-panel-transparent: rgba(26, 29, 36, 0.85);
+
+    --primary-color: #2ecc71;
+    /* Neon Green */
+    --accent-color: #f1c40f;
+    /* Tactical Amber/Yellow */
+    --danger-color: #e74c3c;
+
+    --text-main: #ecf0f1;
+    --text-muted: #95a5a6;
+
+    --border-color: #34495e;
+
+    --font-heading: 'Saira Stencil One', cursive;
+    --font-body: 'Roboto', sans-serif;
+
+    --nav-height: 60px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    height: 100vh;
+    overflow: hidden;
+    /* App feel */
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 600px;
+    /* Tablet limit */
+    margin: 0 auto;
+    background: var(--bg-dark);
+    position: relative;
+}
+
+/* Header */
+.app-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--bg-panel);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.status-indicator {
+    color: var(--primary-color);
+    font-size: 0.8rem;
+}
+
+/* Main View */
+.main-view {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    position: relative;
+}
+
+.view {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero-section h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+}
+
+/* Menu Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.menu-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 140px;
+}
+
+.menu-card:active {
+    background: var(--border-color);
+    transform: scale(0.98);
+}
+
+.menu-card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.menu-card span {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    height: var(--nav-height);
+    background: var(--bg-panel-transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    width: 60px;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+/* Timer View Specifics */
+.timer-display-container {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.timer-digits {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    color: var(--text-main);
+    text-shadow: 0 0 20px rgba(46, 204, 113, 0.2);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-label {
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: transform 0.1s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+.timer-settings-preview {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.timer-settings-preview b {
+    color: var(--text-main);
+}
+
+/* List Items (Drills, History) */
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.list-item {
+    background: var(--bg-panel);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats-summary {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    flex: 1;
+    background: var(--bg-panel);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Random Card specific */
+.card-display {
+    background: var(--bg-panel);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px dashed var(--primary-color);
+    margin-top: 20px;
+}
+
+.big-desc {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    font-family: var(--font-heading);
+    color: var(--text-main);
+}
+
+.btn-small {
+    padding: 8px 15px;
+    border-radius: 4px;
+    background: var(--border-color);
+    color: var(--text-main);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-action {
+    padding: 10px 20px;
+    background: var(--primary-color);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.btn-danger {
+    background-color: var(--danger-color) !important;
+    color: #fff !important;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.4) !important;
+}

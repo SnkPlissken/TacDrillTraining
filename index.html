@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TacDrillTraining</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Saira+Stencil+One&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- App Shell -->
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-crosshairs"></i> TAC<span class="highlight">DRILL</span>
+            </div>
+            <div class="status-indicator" id="connection-status">
+                <i class="fa-solid fa-wifi"></i>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-view" class="main-view">
+            <!-- Dynamic Content Loaded Here -->
+
+            <!-- HOME VIEW -->
+            <section id="view-home" class="view active-view">
+                <div class="hero-section">
+                    <h1>PRÊT À L'ENTRAÎNEMENT ?</h1>
+                    <p class="subtitle">Sélectionnez un mode pour commencer</p>
+                </div>
+
+                <div class="menu-grid">
+                    <button class="menu-card" onclick="app.navigate('timer')">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <span>Timer Libre</span>
+                    </button>
+                    <button class="menu-card" onclick="app.navigate('drills')">
+                        <i class="fa-solid fa-person-rifle"></i>
+                        <span>Exercices</span>
+                    </button>
+                    <button class="menu-card" onclick="app.navigate('random')">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>Mode Aléatoire</span>
+                    </button>
+                    <button class="menu-card" onclick="app.navigate('history')">
+                        <i class="fa-solid fa-book-journal-whills"></i>
+                        <span>Journal</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- DRILLS VIEW -->
+            <section id="view-drills" class="view hidden">
+                <div class="section-header">
+                    <h2>Bibliothèque d'Exercices</h2>
+                </div>
+                <div id="drill-list" class="list-container">
+                    <!-- Drill Items will be injected here -->
+                </div>
+            </section>
+
+            <!-- RANDOM DRILL VIEW -->
+            <section id="view-random" class="view hidden">
+                <div class="section-header">
+                    <h2>Générateur Aléatoire</h2>
+                </div>
+                <div class="card-display" id="random-card">
+                    <h3>Drill Généré</h3>
+                    <p id="random-desc" class="big-desc">Appuyez sur générer</p>
+                    <button class="btn-small" onclick="app.generateRandom()">Nouveau</button>
+                    <button class="btn-action" onclick="app.startDrill('random')">Lancer</button>
+                </div>
+            </section>
+
+
+            <!-- TIMER VIEW -->
+            <section id="view-timer" class="view hidden">
+                <div class="timer-display-container">
+                    <div id="timer-display" class="timer-digits">00.00</div>
+                    <div class="timer-label">SECONDES</div>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="btn-start" class="btn-large btn-primary">START</button>
+                </div>
+
+                <div class="timer-settings-preview">
+                    <span><i class="fa-solid fa-hourglass-start"></i> Delay: <b id="setting-delay">3s</b></span>
+                    <span><i class="fa-solid fa-bullseye"></i> PAR: <b id="setting-par">Off</b></span>
+                </div>
+            </section>
+
+            <!-- JOURNAL VIEW -->
+            <section id="view-history" class="view hidden">
+                <div class="section-header">
+                    <h2>Historique</h2>
+                </div>
+                <div class="stats-summary">
+                    <div class="stat-box">
+                        <span class="stat-value" id="total-drills">0</span>
+                        <span class="stat-label">Drills</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="avg-time">0.00</span>
+                        <span class="stat-label">Moyenne (s)</span>
+                    </div>
+                </div>
+                <div id="history-list" class="list-container">
+                    <!-- History Log -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="app.navigate('home')">
+                <i class="fa-solid fa-house"></i>
+                <span>Accueil</span>
+            </button>
+            <button class="nav-item" onclick="app.navigate('drills')">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Drills</span>
+            </button>
+            <button class="nav-item" onclick="app.navigate('timer')">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>Timer</span>
+            </button>
+            <button class="nav-item" onclick="app.navigate('settings')">
+                <i class="fa-solid fa-gear"></i>
+                <span>Options</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="modules/storage.js"></script>
+    <script src="modules/voice.js"></script>
+    <script src="modules/timer.js"></script>
+    <script src="modules/drills.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
